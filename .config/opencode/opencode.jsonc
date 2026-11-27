@@ -1,10 +1,13 @@
 {
   "$schema": "https://opencode.ai/config.json",
+
   "instructions": [".vscode/rules/*.md"],
 
-  // Ordered rules, last match wins: broad rules first, exceptions after.
+  // Ordered rules: last matching rule wins.
   "permissions": [
     { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "bash", "resource": "*", "effect": "ask" },
 
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git *", "effect": "allow" },
@@ -23,30 +26,36 @@
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
     { "action": "read", "resource": "*.env.example", "effect": "allow" },
   ],
+
   "formatter": true,
   "lsp": true,
   "update": "notify",
+
   "default_agent": "plan",
+
   "experimental": {
     "todo": true,
     "subagent_depth": 4,
     "background_compaction": true,
   },
+
   "agents": {
     "build": {
-      "model": "llama/unsloth/Qwen3-Coder-30B",
+      "model": "llama/Qwen3-Coder-30B-A3B",
     },
     "plan": {
-      "model": "llama/unsloth/Gemma4-E4B",
+      "model": "llama/Gemma4-E4B",
     },
   },
-  "model": "llama/unsloth/Qwen3-Coder-30B",
-  // Percentage buffer so it scales with each model's context size
-  // (a fixed 10000 would leave almost nothing on the 16k models).
+
+  "model": "llama/Qwen3-Coder-30B-A3B",
+
+  // Percentage buffer scales with model context size.
   "compaction": {
     "auto": true,
     "buffer": "15%",
   },
+
   "watcher": {
     "ignore": [
       "node_modules/**",
@@ -67,64 +76,98 @@
       "assets/**",
     ],
   },
+
   "providers": {
     "llama": {
-      "package": "@ai-sdk/openai-compatible",
       "name": "Llama App (Local)",
+
+      "package": "@opencode/ai/providers/openai-compatible",
+
       "settings": {
         "baseURL": "http://127.0.0.1:9931/v1",
       },
+
       "compatibility": {
         "reasoningField": "reasoning_content",
       },
+
       "models": {
-        "unsloth/Qwen3-Coder-30B-A3B": {
+        "Qwen3-Coder": {
           "name": "Qwen3 Coder 30B A3B (UD-Q4_K_XL)",
+          "modelID": "Qwen3-Coder",
+
           "capabilities": {
             "tools": true,
             "temperature": true,
           },
-          "limit": { "context": 32768, "output": 8192 },
-          // Same sampling as models.users.ini, sent explicitly so the
-          // client's own defaults can't override it.
+
+          "limit": {
+            "context": 32768,
+            "output": 8192,
+          },
+
           "body": {
             "temperature": 0.0,
             "top_k": 20,
             "top_p": 0.8,
+            "flash_attn": "on",
             "repeat_penalty": 1.05,
           },
         },
-
-        "unsloth/Qwen38-27B": {
-          "name": "Qwen3.8 27B (Q4_K_M)",
+        "Inkling-2-Mini": {
+          "name": "Inkling-2-Mini",
+          "modelID": "Inkling-2-Mini",
+          "limit": {
+            "context": 65536,
+            "output": 8192,
+          },
           "capabilities": {
             "tools": true,
             "temperature": true,
-            "reasoning": { "supported": true },
           },
-          "limit": { "context": 32768, "output": 8192 },
           "body": {
-            "temperature": 1,
-            "top_k": 20,
-            "min_p": 0.0,
+            "top_k": 40,
             "top_p": 0.95,
-            "repeat_penalty": 1.05,
+            "min_p": 0.05,
+            "flash_attn": "on",
+            "temperature": 0.0,
+            "repeat_penalty": 1.0,
             "presence_penalty": 0.0,
           },
         },
-
-        "unsloth/Gemma4-E4B": {
-          "name": "Gemma 4 E4B (UD-Q8_K_XL)",
+        "Gemma4": {
+          "name": "Gemma 4 12B",
+          "modelID": "Gemma4",
           "capabilities": {
             "tools": true,
             "temperature": true,
-            "reasoning": { "supported": true },
+            "reasoning": {
+              "supported": true,
+            },
           },
-          "limit": { "context": 32768, "output": 8192 },
+
+          "limit": {
+            "context": 32768,
+            "output": 8192,
+          },
+
           "body": {
             "temperature": 1,
             "top_k": 64,
             "top_p": 0.95,
+          },
+        },
+        "Qwen3-8B-Embedding": {
+          "name": "Qwen3 8B Embedding",
+          "modelID": "Qwen3-8B-Embedding",
+          "body": {
+            "embedding": true,
+            "pooling": "last",
+            "ubatch_size": 2048,
+            "batch_size": 2048,
+          },
+          "limit": {
+            "context": 8192,
           },
         },
       },

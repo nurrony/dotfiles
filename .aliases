@@ -38,6 +38,7 @@ alias tree='ll --tree'
 alias ls='command eza --color=auto --icons=auto --group-directories-first --sort=type --octal-permissions --group --header'
 alias ll='ls -la --no-filesize --no-git'
 alias lsa='ls -la --git --total-size'
+alias lt='ls --tree --level=2 --git-ignore'
 
 alias cat="command bat --theme=Catppuccin\ Macchiato --style=plain --paging=never"
 

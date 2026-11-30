@@ -35,9 +35,10 @@ alias ff='find . -type f -name'
 
 # https://eza.rocks/
 alias tree='ll --tree'
-alias ls='command eza --color=always --no-git --no-filesize --octal-permissions --icons=always --header --grid --group-directories-first --group --sort=type'
-alias ll='command eza --color=always --octal-permissions --icons=always --no-git --no-filesize --header --group-directories-first --group --sort=type --oneline --long --all'
-alias lsa='command eza --oneline --color=always --octal-permissions --icons=always --header --group-directories-first --group --sort=type --oneline --long --all --extended --git --git-repos --total-size'
+alias ls='command eza --color=auto --icons=auto --group-directories-first --sort=type --octal-permissions --group --header'
+alias ll='ls -la --no-filesize --no-git'
+alias lsa='ls -la --git --total-size'
+
 alias cat="command bat --theme=Catppuccin\ Macchiato --style=plain --paging=never"
 
 # cask alias

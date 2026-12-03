@@ -35,7 +35,7 @@ alias ff='find . -type f -name'
 
 # https://eza.rocks/
 alias tree='ll --tree'
-alias ls='command eza --color=auto --icons=auto --group-directories-first --sort=type --octal-permissions --group --header'
+alias ls='command eza --color=auto --icons=auto --git-ignore --group-directories-first --sort=type --octal-permissions --group --header'
 alias ll='ls -la --no-filesize --no-git'
 alias lsa='ls -la --git --total-size'
 alias lt='ls --tree --level=2 --git-ignore'

@@ -3,6 +3,7 @@ tap "aws/tap", trusted: true
 tap "boz/repo", trusted: true
 tap "floci-io/floci", trusted: true
 tap "mongodb/brew", trusted: true
+tap "okf-memory/tap"
 tap "weaveworks/tap", trusted: true
 tap "xwmx/taps", trusted: true
 # Code searching, linting, rewriting
@@ -31,8 +32,6 @@ brew "awscli"
 brew "gettext"
 # Programmable completion for Bash 4.2+
 brew "bash-completion@2"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # GNU binary tools for native development
@@ -69,6 +68,8 @@ brew "doxygen"
 brew "dua-cli"
 # C++ template library for linear algebra
 brew "eigen"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Modern, maintained replacement for ls
 brew "eza"
 # Test various flash cards
@@ -261,6 +262,8 @@ brew "zsh"
 brew "floci-io/floci/floci", trusted: true
 # This package contains standard utilities for interacting with MongoDB.
 brew "mongodb/brew/mongodb-database-tools", trusted: true
+# Domain-neutral, Git-native persistent project memory for AI agents (OKF v0.2)
+brew "okf-memory/tap/okf", trusted: true
 # The official CLI for Amazon EKS
 brew "weaveworks/tap/eksctl", trusted: true
 # Application uninstaller
@@ -346,6 +349,7 @@ vscode "redhat.vscode-microprofile"
 vscode "redhat.vscode-quarkus"
 vscode "redhat.vscode-xml"
 vscode "redhat.vscode-yaml"
+vscode "rjmacarthy.twinny"
 vscode "socheatsok78-lab.dotenv-vscode-stripped"
 vscode "tintinweb.vscode-decompiler"
 vscode "usernamehw.errorlens"

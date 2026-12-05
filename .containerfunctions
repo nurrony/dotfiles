@@ -685,9 +685,9 @@ elasticview() {
 composer() {
   podman container run --rm --interactive --tty --name composer \
     --user $(id -u):$(id -g) \
-    --volume ${PWD}:/var/www/html \
+    --volume ${PWD}:/opt/app \
     --network ${DEV_CONTAINER_NETWORK_NAME} \
-    nmrony/php:8.4-apache-dev composer "$@"
+    nmrony/composer:2-php8.5 "$@"
 }
 
 php7() {

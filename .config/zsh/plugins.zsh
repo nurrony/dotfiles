@@ -30,4 +30,5 @@ zinit wait'2' lucid light-mode for \
   pick'alias-tips.plugin.zsh' djui/alias-tips \
   as'completion' pick'_curl' Valodim/zsh-curl-completion \
   atpull"%atclone" atclone"_fix-omz-plugin" OMZP::{git,mvn,sudo,extract,command-not-found} \
+  as'program' from'gh-r' extract'!' bpick'mise-*-macos-*.tar.gz' atclone'chmod +x ./bin/mise && ./bin/mise completion zsh > _mise && ./bin/mise activate zsh > init.zsh' src'init.zsh' atpull'%atclone' jdx/mise \
   zdharma/fast-syntax-highlighting

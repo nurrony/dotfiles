@@ -11,11 +11,11 @@ rustup_home                                                = "/Users/nurrony/Dev
 
 [tools]
 maven                                                      = "latest"
-pnpm                                                       = ["latest"]
+pnpm                                                       = "latest"
+opencode                                                   = "latest"
 node                                                       = ["latest", "lts"]
 java                                                       = ["zulu-crac-27.30.203.0", "zulu-crac-21.54.203.0", "zulu-crac-17.70.203.0"]
 rust                                                       = { version = "stable", profile = "default",  components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]}
-
 # Cargo
 # "cargo:cargo-binstall"                                       = "latest"
 # "cargo:cargo-nextest"                                        = "latest"

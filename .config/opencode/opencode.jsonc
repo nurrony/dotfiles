@@ -1,173 +1,156 @@
 {
   "$schema": "https://opencode.ai/config.json",
-
+  "shell": "zsh",
   "instructions": [".vscode/rules/*.md"],
+  "formatter": true,
+  "lsp": true,
+  "update": "notify",
+  "model": "llama/qwen3-coder",
+  "default_agent": "build",
 
-  // Ordered rules: last matching rule wins.
+  "experimental": {
+    "subagent_depth": 1,
+  },
+
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 8192,
+    },
+    "buffer": "15%",
+  },
+  "agents": {
+    "build": {
+      "model": "llama/qwen3-coder",
+    },
+    "plan": {
+      "model": "llama/gemma4",
+    },
+  },
   "permissions": [
-    { "action": "edit", "resource": "*", "effect": "ask" },
-    { "action": "glob", "resource": "*", "effect": "allow" },
-    { "action": "bash", "resource": "*", "effect": "ask" },
-
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "git *", "effect": "allow" },
-    { "action": "shell", "resource": "npm *", "effect": "allow" },
-    { "action": "shell", "resource": "pnpm *", "effect": "allow" },
-    { "action": "shell", "resource": "npx *", "effect": "allow" },
-    { "action": "shell", "resource": "pnx *", "effect": "allow" },
-    { "action": "shell", "resource": "grep *", "effect": "allow" },
-    { "action": "shell", "resource": "rm *", "effect": "deny" },
-
-    { "action": "websearch", "resource": "*", "effect": "allow" },
-    { "action": "webfetch", "resource": "*", "effect": "allow" },
-
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
     { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git reset *", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+
+    { "action": "subagent", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
   ],
-
-  "formatter": true,
-  "lsp": true,
-  "update": "notify",
-
-  "default_agent": "plan",
-
-  "experimental": {
-    "todo": true,
-    "subagent_depth": 4,
-    "background_compaction": true,
-  },
-
-  "agents": {
-    "build": {
-      "model": "llama/Qwen3-Coder-30B-A3B",
-    },
-    "plan": {
-      "model": "llama/Gemma4-E4B",
-    },
-  },
-
-  "model": "llama/Qwen3-Coder-30B-A3B",
-
-  // Percentage buffer scales with model context size.
-  "compaction": {
-    "auto": true,
-    "buffer": "15%",
-  },
 
   "watcher": {
     "ignore": [
-      "node_modules/**",
-      "dist/**",
-      ".git/**",
-      "vendor/**",
-      ".mvn/**",
-      "target/**",
-      "build/**",
-      "out/**",
-      "coverage/**",
-      "logs/**",
-      "tmp/**",
-      "temp/**",
-      "cache/**",
-      "public/**",
-      "static/**",
-      "assets/**",
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/vendor/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**",
+      "**/out/**",
+      "**/coverage/**",
+      "**/.next/**",
+      "**/.nuxt/**",
+      "**/.venv/**",
+      "**/__pycache__/**",
+      "**/logs/**",
+      "**/tmp/**",
+      "**/temp/**",
+      "**/cache/**",
     ],
   },
 
   "providers": {
     "llama": {
-      "name": "Llama App (Local)",
-
+      "name": "Llama.app - Local Apple Silicon",
       "package": "@opencode/ai/providers/openai-compatible",
-
       "settings": {
         "baseURL": "http://127.0.0.1:9931/v1",
       },
-
       "compatibility": {
         "reasoningField": "reasoning_content",
       },
-
       "models": {
-        "Qwen3-Coder": {
-          "name": "Qwen3 Coder 30B A3B (UD-Q4_K_XL)",
-          "modelID": "Qwen3-Coder",
-
+        "qwen3-coder": {
+          "modelID": "llama/Qwen3-Coder",
+          "name": "Qwen3 Coder 30B A3B - UD-Q4_K_XL",
           "capabilities": {
             "tools": true,
             "temperature": true,
+            "input": ["text"],
+            "output": ["text"],
           },
-
           "limit": {
-            "context": 32768,
-            "output": 8192,
+            "context": 12288,
+            "output": 4096,
           },
-
           "body": {
-            "temperature": 0.0,
+            "temperature": 0.2,
             "top_k": 20,
             "top_p": 0.8,
-            "flash_attn": "on",
+            "flash_attn": true,
             "repeat_penalty": 1.05,
           },
         },
-        "Inkling-2-Mini": {
-          "name": "Inkling-2-Mini",
-          "modelID": "Inkling-2-Mini",
-          "limit": {
-            "context": 65536,
-            "output": 8192,
-          },
+
+        "gemma4": {
+          "modelID": "llama/Gemma4",
+          "name": "Gemma 4 12B - UD-Q8_K_XL",
           "capabilities": {
             "tools": true,
             "temperature": true,
-          },
-          "body": {
-            "top_k": 40,
-            "top_p": 0.95,
-            "min_p": 0.05,
-            "flash_attn": "on",
-            "temperature": 0.0,
-            "repeat_penalty": 1.0,
-            "presence_penalty": 0.0,
-          },
-        },
-        "Gemma4": {
-          "name": "Gemma 4 12B",
-          "modelID": "Gemma4",
-          "capabilities": {
-            "tools": true,
-            "temperature": true,
-            "reasoning": {
-              "supported": true,
-            },
-          },
-
-          "limit": {
-            "context": 32768,
-            "output": 8192,
-          },
-
-          "body": {
-            "temperature": 1,
-            "top_k": 64,
-            "top_p": 0.95,
-          },
-        },
-        "Qwen3-8B-Embedding": {
-          "name": "Qwen3 8B Embedding",
-          "modelID": "Qwen3-8B-Embedding",
-          "body": {
-            "embedding": true,
-            "pooling": "last",
-            "ubatch_size": 2048,
-            "batch_size": 2048,
+            "input": ["text"],
+            "output": ["text"],
           },
           "limit": {
             "context": 8192,
+            "output": 4096,
+          },
+          "body": {
+            "temperature": 0.3,
+            "top_k": 64,
+            "top_p": 0.95,
+            "repeat_penalty": 1.0,
+          },
+        },
+
+        "inkling-2-mini": {
+          "modelID": "llama/Inkling-2-Mini",
+          "name": "Inkling 2 Mini - UD-Q4_K_XL",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "input": ["text"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 8192,
+            "output": 2048,
+          },
+          "body": {
+            "temperature": 0.2,
+            "top_k": 40,
+            "top_p": 0.95,
+            "min_p": 0.05,
+            "repeat_penalty": 1.0,
           },
         },
       },

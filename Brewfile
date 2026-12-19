@@ -1,12 +1,7 @@
-tap "amioranza/tools", trusted: true
-tap "aws/tap", trusted: true
-tap "boz/repo", trusted: true
 tap "floci-io/floci", trusted: true
-tap "gelenmedya/rustyfiles"
 tap "mongodb/brew", trusted: true
 tap "okf-memory/tap"
 tap "weaveworks/tap", trusted: true
-tap "xwmx/taps", trusted: true
 # Code searching, linting, rewriting
 brew "ast-grep"
 # Automatic configure script builder
@@ -291,10 +286,10 @@ cask "microsoft-teams"
 cask "microsoft-word"
 # Android file transfer
 cask "openmtp"
+# PDF editor
+cask "pdfcraft"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
-# Fast file manager that never freezes
-cask "gelenmedya/rustyfiles/rustyfiles", trusted: true
 # App that enables mouse-free UI interaction
 cask "shortcat"
 # Native database client for many database types

@@ -2,6 +2,7 @@ tap "amioranza/tools", trusted: true
 tap "aws/tap", trusted: true
 tap "boz/repo", trusted: true
 tap "floci-io/floci", trusted: true
+tap "gelenmedya/rustyfiles"
 tap "mongodb/brew", trusted: true
 tap "okf-memory/tap"
 tap "weaveworks/tap", trusted: true
@@ -168,8 +169,6 @@ brew "llama.cpp"
 brew "llmfit"
 # Unified display of technical and tag data for audio/video
 brew "media-info"
-# Polyglot runtime manager (asdf rust clone)
-brew "mise"
 # Simple tool to make locally trusted development certificates
 brew "mkcert"
 # Collection of tools that nobody wrote when UNIX was young
@@ -294,6 +293,8 @@ cask "microsoft-word"
 cask "openmtp"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
+# Fast file manager that never freezes
+cask "gelenmedya/rustyfiles/rustyfiles", trusted: true
 # App that enables mouse-free UI interaction
 cask "shortcat"
 # Native database client for many database types
@@ -350,9 +351,12 @@ vscode "redhat.vscode-quarkus"
 vscode "redhat.vscode-xml"
 vscode "redhat.vscode-yaml"
 vscode "rjmacarthy.twinny"
+vscode "rust-lang.rust-analyzer"
 vscode "socheatsok78-lab.dotenv-vscode-stripped"
+vscode "tamasfe.even-better-toml"
 vscode "tintinweb.vscode-decompiler"
 vscode "usernamehw.errorlens"
+vscode "vadimcn.vscode-lldb"
 vscode "vmware.vscode-boot-dev-pack"
 vscode "vmware.vscode-spring-boot"
 vscode "vscjava.vscode-gradle"
@@ -364,17 +368,6 @@ vscode "vscjava.vscode-maven"
 vscode "vscjava.vscode-spring-boot-dashboard"
 vscode "vscjava.vscode-spring-initializr"
 vscode "xdebug.php-debug"
-krew "cert-manager"
-krew "ctx"
-krew "krew"
-krew "ns"
-krew "preq"
-krew "rsync"
-krew "tail"
-krew "tree"
-krew "view-secret"
-krew "why-fail"
-npm "@opencode/cli"
 npm "commitizen"
 npm "prettier"
 npm "serve"

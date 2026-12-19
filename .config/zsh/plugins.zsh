@@ -16,7 +16,7 @@ _fix-omz-plugin() {
     local file
     for file (./.ohmyzsh/plugins/$pluginid/*~(.gitignore|*.plugin.zsh)(D)) {
         print "Copying ${file:t}..."
-        cp -R $file ./${file:t}
+        cp -Rf $file ./${file:t}
     }
     rm -rf ./.ohmyzsh 2>&1 >/dev/null
 }
